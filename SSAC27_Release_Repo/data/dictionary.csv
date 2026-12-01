@@ -1,0 +1,55 @@
+name,description,unit_as_read,unit_or_meaning_status
+bowler_D,"Random bowler code, primary count (44 bowlers in the analysis). Balls under an ambiguous capture name are merged only when workshop, name and capture date all match",code (text),confirmed
+bowler_A,"Random bowler code, scheme A: one code per capture session identity (52 bowlers in the analysis)",code (text),confirmed
+bowler_B,"Random bowler code, scheme B: all same-name captures merged (43 bowlers in the analysis)",code (text),confirmed
+bowler_C,"Random bowler code, scheme C: scheme A with doubtful names dropped (35 bowlers in the analysis); blank for dropped balls and for balls with no bowler identity",code (text),confirmed
+session,Random code for one capture session of one bowler,code (text),confirmed
+workshop,"Workshop city (Bengaluru, Delhi, Ludhiana, Raipur) or a neutral group code (G1, G2, G3) for the small non-workshop groups",text,confirmed
+ball_number,"Ball number within the capture session, in the order bowled; counting starts at 0",integer,confirmed
+export_version,"Export version of the suit files, taken from the city: earlier (Delhi, Raipur) or later (Bengaluru, Ludhiana); blank for G1 to G3",text,inferred
+General.KinematicSequenceSpeeds,"Peak angular speeds of four body segments in the order hip, back, shoulder, bowling arm (stored as a list of four numbers)",deg/s,inferred
+General.KinematicSequenceOrder,"Order in time in which the four segments peak, earliest first: H hip, B back, S shoulder, A bowling arm. How the order is computed is not documented",four letters,inferred
+General.MaxArmRotationSpeed,Peak bowling-arm angular speed; equals the fourth value of the sequence speeds on every ball,deg/s,inferred
+General.MaxLeadingArmRotationSpeed,Peak angular speed of the non-bowling arm; present only in the later export version,deg/s,inferred
+General.MaxFrontThighSpeed,Peak angular speed of the front thigh; present only in the later export version,deg/s,inferred
+General.MaxRunUpSpeed,Peak run-up speed,cm/s (555 = 5.55 m/s),inferred
+General.BackFootLanding,Suit label for the back-foot landing type; the value is the same on every ball,text label,inferred
+General.Dominance,Suit label for how the front leg takes the landing (Knee Dominant or Hip Dominant); rule behind it not documented,text label,inferred
+RunUp.StrideLengths,Length of each run-up stride (list); unit unknown,unknown,inferred
+RunUp.StrideSpeeds,Speed of each run-up stride (list),cm/s,inferred
+RunUp.GroundContactTimes,Foot contact time of each run-up stride (list),ms,inferred
+RunUp.FlightTimes,Time in the air between run-up strides (list); a value above 1000 is treated as a detection error,ms,inferred
+Jump.JumpTime,Time in the air in the jump (gather) stride,ms,inferred
+Jump.GroundContactTime,Foot contact time at jump take-off,ms,inferred
+Jump.StrideSpeed,Speed in the jump stride; the main approach-speed measure in the paper,cm/s,inferred
+Jump.ForwardBend,"Trunk forward bend at the jump, from upright; negative assumed to mean leaning back",degrees,inferred
+BackFootContact.StrideSpeed,Whole-body forward speed at back-foot contact,cm/s,inferred
+BackFootContact.GroundContactTime,Back-foot contact time,ms,inferred
+BackFootContact.ForwardBend,Trunk forward bend at back-foot contact; negative assumed to mean leaning back,degrees,inferred
+BackFootContact.HipAngle,Pelvis orientation relative to the target at back-foot contact,degrees,inferred
+BackFootContact.ShoulderAngle,Shoulder-line orientation relative to the target at back-foot contact,degrees,inferred
+BackFootContact.HipShoulderSeparation,Absolute angle between the hip and shoulder lines at back-foot contact; capped at 60,degrees,inferred
+BackFootContact.LeadingArmPosition,Front-arm elevation at back-foot contact,degrees,inferred
+BackFootContact.BackFootLandingDirection,Back-foot landing direction; the value is 0 on every ball,unknown,inferred
+BackFootContact.FrontThighAngle,Front-thigh angle at back-foot contact,degrees,inferred
+BackFootContact.BackFootKneeAngle,Back-knee flexion at back-foot contact; 0 is a straight leg,degrees,inferred
+BackFootContact.ShinLeadAngle,Back-shin angle at back-foot contact,degrees,inferred
+BackFootContact.BackFootKneeAngleDuringFlight,Back-knee flexion in flight before landing,degrees,inferred
+BackFootContact.BackFootKneeCollapse,Extra back-knee flexion after landing,degrees,inferred
+FrontFootContact.StrideSpeed,Whole-body forward speed at front-foot contact,cm/s,inferred
+FrontFootContact.GroundContactTime,Front-foot contact time,ms,inferred
+FrontFootContact.ForwardBend,Trunk forward bend at front-foot contact; negative assumed to mean leaning back,degrees,inferred
+FrontFootContact.BowlingArmPosition,Bowling-arm angle at front-foot contact; capped at a lower value at Raipur,degrees,inferred
+FrontFootContact.LeadingArmPosition,Front-arm angle at front-foot contact; capped at a lower value at Raipur,degrees,inferred
+FrontFootContact.BackFootFrontFootContactAngle,Angle between the back-foot and front-foot placements,degrees,inferred
+FrontFootContact.StrideAngle,Delivery-stride angle,degrees,inferred
+FrontFootContact.FrontFootKneeAngle,"Front-knee flexion at landing; 0 is a straight leg. The later export never reads below 3, the earlier one reads down to 0",degrees,inferred
+FrontFootContact.FrontFootKneeCollapse,Extra front-knee flexion after landing,degrees,inferred
+FrontFootContact.HipAngle,Pelvis orientation relative to the target at front-foot contact,degrees,inferred
+FrontFootContact.ShoulderAngle,Shoulder orientation relative to the target at front-foot contact,degrees,inferred
+FrontFootContact.HipShoulderSeparation,Hip-shoulder separation at front-foot contact; capped at 60,degrees,inferred
+Release.ForwardBend,"Trunk forward bend at release, from upright; exactly 0 on 42.7% of Raipur balls, which may be a missing value written as 0",degrees,inferred
+Release.LateralBend,Trunk side bend at release,degrees,inferred
+Release.ElbowFlexion,"Whole-number score from 1 to 14, 14 the top value; what the scale measures is not documented",score 1 to 14,inferred
+Release.LateralReleaseAngle,Sideways angle of the arm or ball path at release,degrees,inferred
+speed_kmph,Ball release speed from the phone app; blank where a suit ball has no matched app ball,km/h,confirmed
